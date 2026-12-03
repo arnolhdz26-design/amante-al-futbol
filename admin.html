@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administración | AMANTE AL FÚTBOL</title><link rel="stylesheet" href="assets/styles.css"></head><body class="admin-page">
+<header class="admin-top"><a class="brand" href="index.html"><span class="crest">⚽</span><span><b>AMANTE AL FÚTBOL</b><small>PANEL DE ADMINISTRACIÓN</small></span></a><a href="index.html">Ver periódico ↗</a></header>
+<main class="admin-shell">
+  <section class="admin-intro"><span class="eyebrow blue">CENTRO DE CONTROL</span><h1>Tu periódico.<br><em>Tus noticias.</em></h1><p>Prepara, guarda, revisa y publica tus artículos.</p></section>
+  <div class="setup-alert" id="setup-alert"><b>Modo de demostración</b><span>El panel permite probar el editor y guardar borradores en este navegador. Para iniciar sesión de forma privada y publicar para todos, configura Supabase siguiendo INSTRUCCIONES.md.</span></div>
+  <section class="login-panel" id="login-panel"><div><h2>Acceso de administrador</h2><p>Conecta Supabase para habilitar el inicio de sesión seguro.</p></div><form id="login-form"><label>Correo electrónico<input id="email" type="email" placeholder="tu-correo@ejemplo.com" autocomplete="username"></label><label>Contraseña<input id="password" type="password" placeholder="Contraseña de tu cuenta" autocomplete="current-password"></label><button class="button button-primary" type="submit">Iniciar sesión</button><small id="login-message">No escribas aquí tu contraseña real hasta que hayas configurado tu propio proyecto Supabase.</small></form></section>
+  <section class="editor-panel" id="editor-panel"><div class="editor-head"><div><span class="eyebrow blue">EDITOR DE CONTENIDO</span><h2>Redactar noticia</h2></div><span class="status-pill" id="connection-status">DEMO LOCAL</span></div>
+    <form id="article-form" class="article-form">
+      <label>Título de la noticia<input id="title" required maxlength="140" placeholder="Escribe un titular claro y atractivo"></label>
+      <div class="form-two"><label>Sección<select id="category"><option>Últimas noticias</option><option>Fichajes</option><option>Fútbol cubano</option><option>Fútbol europeo</option><option>Fútbol latinoamericano</option><option>Champions League</option><option>Mundiales y selecciones</option><option>Entrevistas</option><option>Fútbol femenino</option></select></label><label>Autor<input id="author" value="Redacción deportiva"></label></div>
+      <label>Fotografía (opcional)<input id="image" type="file" accept="image/*"><small>Usa fotos propias o con licencia/permiso. No descargues imágenes al azar de Google.</small></label>
+      <label>Texto de la noticia<textarea id="body" rows="10" required placeholder="Escribe tu artículo original. Comprueba los datos y añade las fuentes al final…"></textarea></label>
+      <div class="preview-box" id="preview-box"><b>Vista previa</b><h3 id="preview-title">Tu titular aparecerá aquí</h3><p id="preview-text">Aquí verás las primeras líneas de tu noticia.</p></div>
+      <div class="editor-actions"><button class="button button-outline" type="button" id="preview-button">Vista previa</button><button class="button button-outline" type="button" id="save-button">Guardar sin publicar</button><button class="button button-primary" type="submit" id="publish-button">Publicar noticia</button></div>
+      <p class="form-message" id="form-message" aria-live="polite"></p>
+    </form>
+  </section>
+  <section class="saved-panel"><div class="editor-head"><div><span class="eyebrow blue">TU CONTENIDO</span><h2>Noticias guardadas</h2></div><button class="button button-outline" id="logout-button" type="button">Cerrar sesión</button></div><div id="saved-list"><p class="muted">Todavía no hay borradores guardados.</p></div></section>
+</main><footer><p>Panel de administración · AMANTE AL FÚTBOL</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script><script src="assets/admin.js"></script>
+</body></html>
