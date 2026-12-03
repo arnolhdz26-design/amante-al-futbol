@@ -1,0 +1,9 @@
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+(async()=>{const id=new URLSearchParams(location.search).get("id"),root=document.getElementById("article"),cfg=window.AAF_CONFIG||{};
+ if(!id){root.innerHTML="<h1>Noticia no encontrada</h1>";return;}
+ if(!cfg.supabaseUrl||!cfg.supabaseAnonKey||!window.supabase){root.innerHTML="<h1>Noticia</h1><p>Conecta Supabase para mostrar noticias publicadas.</p>";return;}
+ const client=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
+ const {data,error}=await client.from("articles").select("*").eq("id",id).eq("status","published").single();
+ if(error||!data){root.innerHTML="<h1>No encontramos esta noticia</h1><p>Puede que haya sido retirada o que el enlace no sea correcto.</p>";return;}
+ root.innerHTML=`<span class="eyebrow blue">${esc(data.category)}</span><h1 class="article-title">${esc(data.title)}</h1><p class="article-meta">${esc(data.author||"Redacción deportiva")} · ${new Date(data.created_at).toLocaleDateString("es-ES")}</p>${data.image_url?`<img class="article-cover" src="${esc(data.image_url)}" alt="">`:""}<article class="article-copy">${esc(data.body).split(/\n+/).map(x=>`<p>${x}</p>`).join("")}</article><p class="article-meta">Redacción deportiva · AMANTE AL FÚTBOL</p><div class="share-row"><a class="button button-primary" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(data.title+" "+location.href)}">Compartir por WhatsApp</a><button class="button button-outline" onclick="navigator.clipboard?.writeText(location.href)">Copiar enlace</button></div>`;
+})();
